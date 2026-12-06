@@ -267,7 +267,7 @@ async function send(text) {
         body.contact = { name: $("cName").value.trim(), email: $("cEmail").value.trim(), phone: $("cPhone").value.trim() };
       }
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 30000);
+      const timer = setTimeout(() => ctrl.abort(), 60000);
       const res = await fetch(WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
