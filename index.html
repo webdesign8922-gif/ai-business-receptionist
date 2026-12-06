@@ -257,7 +257,7 @@ async function send(text) {
   const typing = showTyping();
   let reply = null;
   try {
-    if (WEBHOOK_URL === "https://nooraldin8922.app.n8n.cloud/webhook/business-receptionist") {
+    if (WEBHOOK_URL === "WEBHOOK_URL_HERE") {
       await new Promise(r => setTimeout(r, 900 + Math.random() * 600));
       reply = demoReply(text);
     } else {
