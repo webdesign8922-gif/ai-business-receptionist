@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepairFlow — Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif;background:#f4f6f9;color:#16233a}
+header{background:linear-gradient(120deg,#0b1f3a,#14365e);color:#fff;padding:22px 5vw;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font:800 30px Manrope}.logo span{color:#e8a33d}.sub{opacity:.85;margin-top:4px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}select,button,input{font:inherit;border-radius:10px;border:1px solid #ccd6e4;padding:10px 14px;background:#fff}
+button{cursor:pointer;font-weight:700}.gold{background:#e8a33d;border-color:#e8a33d;color:#1c1608}.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.banner{margin:18px 5vw 0;background:#fff7e6;border:1px solid #f0cf8a;color:#6b4a08;padding:12px 16px;border-radius:12px}
+main{padding:20px 5vw 40px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e1e8f2;border-radius:16px;padding:18px;box-shadow:0 4px 18px #0b1f3a0d}.num{font:800 30px Manrope;color:#14365e}.lbl{color:#63738c}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
+.ticket{border:1px solid #e1e8f2;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff}.ticket:hover{border-color:#e8a33d}.ticket.sel{outline:2px solid #e8a33d}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.muted{color:#63738c;font-size:14px}
+.badge{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e8eef7;color:#274b78}
+.badge.ready{background:#dcf5e3;color:#116b35}.badge.wait{background:#fff0c9;color:#7a5600}.badge.done{background:#14365e;color:#fff}.badge.declined{background:#fde2e2;color:#8c1d1d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.approve{background:#16834a;color:#fff;border-color:#16834a}.decline{background:#c0392b;color:#fff;border-color:#c0392b}
+.timeline{border-inline-start:3px solid #e8a33d;padding-inline-start:16px;margin-top:14px}.timeline div{margin:10px 0}
+dialog{border:0;border-radius:18px;padding:24px;width:min(480px,92vw)}dialog label{display:block;margin:12px 0 5px;font-weight:700}dialog input{width:100%}
+.toast{position:fixed;bottom:20px;inset-inline-start:20px;background:#0b1f3a;color:#fff;padding:13px 18px;border-radius:12px;display:none;z-index:9}
+</style></head>
+<body>
+<header>
+<div><div class="logo">Repair<span>Flow</span></div><div class="sub" id="tagline"></div></div>
+<div class="controls">
+<select id="role"><option value="manager"></option><option value="reception"></option><option value="technician"></option></select>
+<button class="ghost" id="langBtn">English</button>
+<button class="gold" id="newBtn"></button>
+<button class="ghost" id="resetBtn"></button>
+</div></header>
+<div class="banner" id="banner"></div>
+<main>
+<section class="stats" id="stats"></section>
+<div class="grid">
+<section class="card"><div class="toolbar"><input id="search"><select id="filter"><option value=""></option></select></div><div id="list"></div></section>
+<section class="card" id="detail"></section>
+</div></main>
+<dialog id="dlg"><h2 id="dlgTitle"></h2>
+<label id="lCust"></label><input id="fCust" value="Demo — New Customer">
+<label id="lDev"></label><input id="fDev" value="Laptop — Demo Model">
+<label id="lProb"></label><input id="fProb" value="Does not power on">
+<div class="actions"><button class="gold" id="createBtn"></button><button id="cancelBtn"></button></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+const T={
+ar:{tag:"من طلب الإصلاح إلى تسليم الجهاز — رحلة واحدة واضحة",banner:"نسخة تجريبية ببيانات وهمية فقط — ليست منتجاً إنتاجياً، والإشعارات محاكاة ولا يُرسل بريد فعلي.",manager:"مدير الورشة",reception:"الاستقبال",technician:"الفني",new:"طلب إصلاح جديد",reset:"إعادة تعيين الديمو",search:"ابحث بالعميل أو الجهاز أو الرقم…",all:"كل الحالات",total:"إجمالي التذاكر",open:"قيد العمل",wait:"بانتظار الموافقة",ready:"جاهز للاستلام",queue:"قائمة العمل",customer:"العميل",device:"الجهاز",problem:"المشكلة",estimate:"التقدير",tech:"الفني",timeline:"السجل الزمني",egp:"ج.م",create:"إنشاء الطلب",cancel:"إلغاء",denied:"الدور الحالي لا يملك صلاحية هذا الإجراء.",mock:"إشعار محاكاة — لم يُرسل بريد فعلي.",
+st:{NEW_REQUEST:"طلب جديد",RECEIVED:"تم الاستلام",AWAITING_CUSTOMER_APPROVAL:"بانتظار موافقة العميل",REPAIR_IN_PROGRESS:"قيد الإصلاح",READY_FOR_PICKUP:"جاهز للاستلام",HANDED_OVER:"تم التسليم",CUSTOMER_DECLINED:"رفض العميل"},
+act:{receive:"تأكيد استلام الجهاز",diagnose:"تسجيل التشخيص والتقدير",approve:"تسجيل موافقة العميل",decline:"تسجيل رفض العميل",start:"بدء الإصلاح",ready:"جاهز للاستلام",handover:"تأكيد التسليم"}},
+en:{tag:"From repair request to device handover — one visible workflow",banner:"Controlled demo with synthetic data only — not a production product. Notifications are simulated; no email is sent.",manager:"Workshop Manager",reception:"Reception",technician:"Technician",new:"New repair request",reset:"Reset demo",search:"Search customer, device or ticket…",all:"All statuses",total:"Total tickets",open:"In progress",wait:"Awaiting approval",ready:"Ready for pickup",queue:"Work queue",customer:"Customer",device:"Device",problem:"Problem",estimate:"Estimate",tech:"Technician",timeline:"Activity timeline",egp:"EGP",create:"Create request",cancel:"Cancel",denied:"Your current role cannot perform this action.",mock:"Simulated notification — no email was sent.",
+st:{NEW_REQUEST:"New request",RECEIVED:"Received",AWAITING_CUSTOMER_APPROVAL:"Awaiting customer approval",REPAIR_IN_PROGRESS:"Repair in progress",READY_FOR_PICKUP:"Ready for pickup",HANDED_OVER:"Handed over",CUSTOMER_DECLINED:"Customer declined"},
+act:{receive:"Confirm device receipt",diagnose:"Record diagnosis & estimate",approve:"Record customer approval",decline:"Record customer decline",start:"Start repair",ready:"Mark ready for pickup",handover:"Confirm handover"}}};
+let lang=localStorage.getItem('rf_lang')||'ar', role='manager', sel=1, seq=8;
+const seed=()=>[
+{id:1,cust:'Demo — Ahmed Samy',dev:'Dell XPS 15',prob:'Battery swelling',st:'AWAITING_CUSTOMER_APPROVAL',est:850,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL']},
+{id:2,cust:'Demo — Sara Nabil',dev:'HP Pavilion',prob:'Cracked screen',st:'NEW_REQUEST',est:null,tech:'—',tl:['NEW_REQUEST']},
+{id:3,cust:'Demo — Omar Adel',dev:'Lenovo ThinkPad',prob:'No power',st:'RECEIVED',est:null,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED']},
+{id:4,cust:'Demo — Karim Adel',dev:'Asus ROG',prob:'Overheating',st:'REPAIR_IN_PROGRESS',est:1350,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','REPAIR_IN_PROGRESS']},
+{id:5,cust:'Demo — Huda Samir',dev:'Apple MacBook Air',prob:'Keyboard failure',st:'READY_FOR_PICKUP',est:2600,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','REPAIR_IN_PROGRESS','READY_FOR_PICKUP']},
+{id:6,cust:'Demo — Mona Khalil',dev:'MSI Modern',prob:'SSD upgrade',st:'HANDED_OVER',est:1450,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','REPAIR_IN_PROGRESS','READY_FOR_PICKUP','HANDED_OVER']},
+{id:7,cust:'Demo — Youssef Amin',dev:'Acer Aspire',prob:'Motherboard fault',st:'CUSTOMER_DECLINED',est:1100,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','CUSTOMER_DECLINED']}];
+let tickets=seed();
+const $=id=>document.getElementById(id), t=()=>T[lang];
+const badge=s=>s==='READY_FOR_PICKUP'?'ready':s==='AWAITING_CUSTOMER_APPROVAL'?'wait':s==='HANDED_OVER'?'done':s==='CUSTOMER_DECLINED'?'declined':'';
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
+function allowed(a){const m={receive:['manager','reception'],diagnose:['manager','technician'],approve:['manager','reception'],decline:['manager','reception'],start:['manager','technician'],ready:['manager','technician'],handover:['manager','reception']};return m[a].includes(role)}
+function advance(a){const x=tickets.find(v=>v.id===sel);if(!allowed(a)){toast(t().denied);return}
+ const next={receive:'RECEIVED',diagnose:'AWAITING_CUSTOMER_APPROVAL',approve:'REPAIR_IN_PROGRESS',decline:'CUSTOMER_DECLINED',start:'REPAIR_IN_PROGRESS',ready:'READY_FOR_PICKUP',handover:'HANDED_OVER'}[a];
+ if(a==='diagnose'&&!x.est)x.est=950; x.st=next; x.tl.push(next); render(); toast(t().mock)}
+function actions(x){const map={NEW_REQUEST:['receive'],RECEIVED:['diagnose'],AWAITING_CUSTOMER_APPROVAL:['approve','decline'],REPAIR_IN_PROGRESS:['ready'],READY_FOR_PICKUP:['handover']}[x.st]||[];
+ return map.map(a=>`<button class="${a==='approve'?'approve':a==='decline'?'decline':a==='receive'||a==='handover'?'gold':''}" onclick="advance('${a}')">${t().act[a]}</button>`).join('')}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('tagline').textContent=t().tag;$('banner').textContent=t().banner;$('langBtn').textContent=lang==='ar'?'English':'العربية';
+ [...$('role').options].forEach(o=>o.textContent=t()[o.value]);$('role').value=role;
+ $('newBtn').textContent=t().new;$('resetBtn').textContent=t().reset;$('search').placeholder=t().search;
+ const f=$('filter'),fv=f.value;f.innerHTML=`<option value="">${t().all}</option>`+Object.keys(t().st).map(s=>`<option value="${s}">${t().st[s]}</option>`).join('');f.value=fv;
+ const stats=[[t().total,tickets.length],[t().open,tickets.filter(x=>!['HANDED_OVER','CUSTOMER_DECLINED'].includes(x.st)).length],[t().wait,tickets.filter(x=>x.st==='AWAITING_CUSTOMER_APPROVAL').length],[t().ready,tickets.filter(x=>x.st==='READY_FOR_PICKUP').length]];
+ $('stats').innerHTML=stats.map(s=>`<div class="card"><div class="num">${s[1]}</div><div class="lbl">${s[0]}</div></div>`).join('');
+ const q=$('search').value.toLowerCase();
+ const rows=tickets.filter(x=>(!fv||x.st===fv)&&JSON.stringify(x).toLowerCase().includes(q));
+ $('list').innerHTML=`<h2>${t().queue}</h2>`+rows.map(x=>`<div class="ticket ${x.id===sel?'sel':''}" onclick="sel=${x.id};render()"><div class="row"><strong>RF-DEMO-${String(x.id).padStart(3,'0')} · ${x.cust}</strong><span class="badge ${badge(x.st)}">${t().st[x.st]}</span></div><div class="muted">${x.dev} — ${x.prob}</div></div>`).join('');
+ const x=tickets.find(v=>v.id===sel)||tickets[0];
+ $('detail').innerHTML=`<div class="row"><h2>RF-DEMO-${String(x.id).padStart(3,'0')}</h2><span class="badge ${badge(x.st)}">${t().st[x.st]}</span></div>
+ <p><strong>${t().customer}:</strong> ${x.cust}</p><p><strong>${t().device}:</strong> ${x.dev}</p><p><strong>${t().problem}:</strong> ${x.prob}</p>
+ <p><strong>${t().tech}:</strong> ${x.tech}</p><p><strong>${t().estimate}:</strong> ${x.est?x.est.toLocaleString()+' '+t().egp:'—'}</p>
+ <div class="actions">${actions(x)}</div><h3>${t().timeline}</h3><div class="timeline">${x.tl.map(s=>`<div>${t().st[s]}</div>`).join('')}</div>`;
+ $('dlgTitle').textContent=t().new;$('lCust').textContent=t().customer;$('lDev').textContent=t().device;$('lProb').textContent=t().problem;
+ $('createBtn').textContent=t().create;$('cancelBtn').textContent=t().cancel}
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('rf_lang',lang);render()};
+$('role').onchange=e=>{role=e.target.value;render()};$('search').oninput=render;$('filter').onchange=render;
+$('resetBtn').onclick=()=>{tickets=seed();sel=1;render()};
+$('newBtn').onclick=()=>{if(role==='technician'){toast(t().denied);return}$('dlg').showModal()};
+$('cancelBtn').onclick=()=>$('dlg').close();
+$('createBtn').onclick=()=>{tickets.unshift({id:seq++,cust:$('fCust').value,dev:$('fDev').value,prob:$('fProb').value,st:'NEW_REQUEST',est:null,tech:'—',tl:['NEW_REQUEST']});sel=tickets[0].id;$('dlg').close();render()};
+render();
+</script></body></html>
