@@ -2,100 +2,306 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RepairFlow — Demo</title>
+<title>RepairFlow — Trust Loop Demo</title>
+<meta name="description" content="RepairFlow controlled bilingual demo: Device Passport, customer approval link, workshop intelligence and mock AI employee. Synthetic data only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif;background:#f4f6f9;color:#16233a}
-header{background:linear-gradient(120deg,#0b1f3a,#14365e);color:#fff;padding:22px 5vw;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-.logo{font:800 30px Manrope}.logo span{color:#e8a33d}.sub{opacity:.85;margin-top:4px}
-.controls{display:flex;gap:10px;flex-wrap:wrap}select,button,input{font:inherit;border-radius:10px;border:1px solid #ccd6e4;padding:10px 14px;background:#fff}
-button{cursor:pointer;font-weight:700}.gold{background:#e8a33d;border-color:#e8a33d;color:#1c1608}.ghost{background:transparent;color:#fff;border-color:#ffffff66}
-.banner{margin:18px 5vw 0;background:#fff7e6;border:1px solid #f0cf8a;color:#6b4a08;padding:12px 16px;border-radius:12px}
-main{padding:20px 5vw 40px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
-.card{background:#fff;border:1px solid #e1e8f2;border-radius:16px;padding:18px;box-shadow:0 4px 18px #0b1f3a0d}.num{font:800 30px Manrope;color:#14365e}.lbl{color:#63738c}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:180px}
-.ticket{border:1px solid #e1e8f2;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff}.ticket:hover{border-color:#e8a33d}.ticket.sel{outline:2px solid #e8a33d}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Manrope,system-ui,sans-serif;background:#eef2f7;color:#16233a}
+header{background:linear-gradient(120deg,#081a33,#14365e 60%,#1d4a7a);color:#fff;padding:20px 5vw 16px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font:800 32px Manrope;letter-spacing:-.5px}.logo span{color:#e8a33d}.sub{opacity:.88;margin-top:3px;font-size:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,button,input,textarea{font:inherit;border-radius:10px;border:1px solid #ccd6e4;padding:10px 14px;background:#fff;color:#16233a}
+button{cursor:pointer;font-weight:700;transition:.15s}button:hover{transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.gold{background:#e8a33d;border-color:#e8a33d;color:#1c1608}.ghost{background:transparent;color:#fff;border-color:#ffffff66}
+.navy{background:#14365e;color:#fff;border-color:#14365e}.approve{background:#16834a;color:#fff;border-color:#16834a}.decline{background:#c0392b;color:#fff;border-color:#c0392b}
+.wa{background:#1faa55;color:#fff;border-color:#1faa55;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;display:inline-block}
+.banner{margin:16px 5vw 0;background:#fff7e6;border:1px solid #f0cf8a;color:#6b4a08;padding:12px 16px;border-radius:12px;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 5vw 0}
+nav button{border-radius:999px;padding:10px 18px;background:#fff}
+nav button.on{background:#14365e;color:#fff;border-color:#14365e}
+main{padding:18px 5vw 44px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e1e8f2;border-radius:16px;padding:18px;box-shadow:0 4px 18px #0b1f3a0d}
+.num{font:800 30px Manrope;color:#14365e}.lbl{color:#63738c;font-size:14px}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:170px}
+.ticket{border:1px solid #e1e8f2;border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff}
+.ticket:hover{border-color:#e8a33d}.ticket.sel{outline:2px solid #e8a33d}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.muted{color:#63738c;font-size:14px}
-.badge{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e8eef7;color:#274b78}
-.badge.ready{background:#dcf5e3;color:#116b35}.badge.wait{background:#fff0c9;color:#7a5600}.badge.done{background:#14365e;color:#fff}.badge.declined{background:#fde2e2;color:#8c1d1d}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.approve{background:#16834a;color:#fff;border-color:#16834a}.decline{background:#c0392b;color:#fff;border-color:#c0392b}
-.timeline{border-inline-start:3px solid #e8a33d;padding-inline-start:16px;margin-top:14px}.timeline div{margin:10px 0}
-dialog{border:0;border-radius:18px;padding:24px;width:min(480px,92vw)}dialog label{display:block;margin:12px 0 5px;font-weight:700}dialog input{width:100%}
-.toast{position:fixed;bottom:20px;inset-inline-start:20px;background:#0b1f3a;color:#fff;padding:13px 18px;border-radius:12px;display:none;z-index:9}
+.badge{padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:#e8eef7;color:#274b78;white-space:nowrap}
+.badge.ready{background:#dcf5e3;color:#116b35}.badge.wait{background:#fff0c9;color:#7a5600}.badge.done{background:#14365e;color:#fff}
+.badge.declined{background:#fde2e2;color:#8c1d1d}.badge.approved{background:#d7f0e2;color:#0d6b3c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.timeline{border-inline-start:3px solid #e8a33d;padding-inline-start:16px;margin-top:12px}.timeline div{margin:9px 0}
+dialog{border:0;border-radius:18px;padding:24px;width:min(520px,94vw)}dialog label{display:block;margin:12px 0 5px;font-weight:700}
+dialog input,dialog select{width:100%}
+.toast{position:fixed;bottom:20px;inset-inline-start:20px;background:#0b1f3a;color:#fff;padding:13px 18px;border-radius:12px;display:none;z-index:20;max-width:90vw;box-shadow:0 8px 30px #0004}
+h2{margin:4px 0 12px}h3{margin:18px 0 8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kv div{background:#f6f9fc;border:1px solid #e4ebf4;border-radius:12px;padding:12px}.kv b{display:block;color:#63738c;font-size:13px;margin-bottom:4px}
+.chip{display:inline-block;background:#eef3fa;border:1px solid #d7e2f0;border-radius:999px;padding:4px 12px;margin:3px;font-size:14px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.photo{border:1.5px dashed #b9c9de;border-radius:14px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(150deg,#f4f8fc,#e8eff7);color:#4c617e;font-size:14px;text-align:center;padding:10px;overflow:hidden}
+.photo img{width:100%;height:110px;object-fit:cover;border-radius:10px}.photo .ic{font-size:30px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #e6edf5;text-align:start}th{color:#63738c;font-size:13px}
+.bar{height:12px;background:#e8eef7;border-radius:99px;overflow:hidden;min-width:120px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#14365e,#e8a33d)}
+.intel{cursor:pointer}.intel:hover{border-color:#e8a33d}
+.linkbox{background:#f6f9fc;border:1px solid #dbe5f1;border-radius:12px;padding:12px;word-break:break-all;font-family:monospace;font-size:13px;direction:ltr;text-align:left}
+.lock{background:#fdecec;border:1px solid #f3b8b8;color:#8c1d1d;border-radius:12px;padding:12px 14px;margin-top:14px}
+.okbox{background:#e7f7ee;border:1px solid #a9dfc0;color:#0d5c31;border-radius:12px;padding:12px 14px;margin-top:14px}
+.cust{max-width:560px;margin:0 auto}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow:auto;padding:4px}
+.msg{max-width:86%;padding:12px 15px;border-radius:16px;line-height:1.65;white-space:pre-line}
+.msg.ai{background:#eef3fa;align-self:flex-start;border-start-start-radius:4px}
+.msg.me{background:#14365e;color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.foot{padding:0 5vw 30px;color:#63738c;font-size:13px}
+.view{display:none}.view.on{display:block}
+.check{display:flex;gap:8px;align-items:center;margin:7px 0}.check input{width:18px;height:18px}
 </style></head>
 <body>
 <header>
 <div><div class="logo">Repair<span>Flow</span></div><div class="sub" id="tagline"></div></div>
 <div class="controls">
-<select id="role"><option value="manager"></option><option value="reception"></option><option value="technician"></option></select>
+<select id="role" aria-label="role"><option value="manager"></option><option value="reception"></option><option value="technician"></option></select>
 <button class="ghost" id="langBtn">English</button>
 <button class="gold" id="newBtn"></button>
 <button class="ghost" id="resetBtn"></button>
 </div></header>
 <div class="banner" id="banner"></div>
+<nav id="nav"></nav>
 <main>
+<section class="view" id="view-queue">
 <section class="stats" id="stats"></section>
 <div class="grid">
 <section class="card"><div class="toolbar"><input id="search"><select id="filter"><option value=""></option></select></div><div id="list"></div></section>
 <section class="card" id="detail"></section>
-</div></main>
+</div></section>
+<section class="view" id="view-passport"><div id="passport"></div></section>
+<section class="view" id="view-approval"><div id="approval"></div></section>
+<section class="view" id="view-intel"><div id="intel"></div></section>
+<section class="view" id="view-ai"><div id="ai"></div></section>
+</main>
+<div class="foot" id="foot"></div>
 <dialog id="dlg"><h2 id="dlgTitle"></h2>
 <label id="lCust"></label><input id="fCust" value="Demo — New Customer">
-<label id="lDev"></label><input id="fDev" value="Laptop — Demo Model">
+<label id="lType"></label><select id="fType"></select>
+<label id="lDev"></label><input id="fDev" value="Demo Device">
 <label id="lProb"></label><input id="fProb" value="Does not power on">
 <div class="actions"><button class="gold" id="createBtn"></button><button id="cancelBtn"></button></div></dialog>
 <div class="toast" id="toast"></div>
 <script>
 const T={
-ar:{tag:"من طلب الإصلاح إلى تسليم الجهاز — رحلة واحدة واضحة",banner:"نسخة تجريبية ببيانات وهمية فقط — ليست منتجاً إنتاجياً، والإشعارات محاكاة ولا يُرسل بريد فعلي.",manager:"مدير الورشة",reception:"الاستقبال",technician:"الفني",new:"طلب إصلاح جديد",reset:"إعادة تعيين الديمو",search:"ابحث بالعميل أو الجهاز أو الرقم…",all:"كل الحالات",total:"إجمالي التذاكر",open:"قيد العمل",wait:"بانتظار الموافقة",ready:"جاهز للاستلام",queue:"قائمة العمل",customer:"العميل",device:"الجهاز",problem:"المشكلة",estimate:"التقدير",tech:"الفني",timeline:"السجل الزمني",egp:"ج.م",create:"إنشاء الطلب",cancel:"إلغاء",denied:"الدور الحالي لا يملك صلاحية هذا الإجراء.",mock:"إشعار محاكاة — لم يُرسل بريد فعلي.",
-st:{NEW_REQUEST:"طلب جديد",RECEIVED:"تم الاستلام",AWAITING_CUSTOMER_APPROVAL:"بانتظار موافقة العميل",REPAIR_IN_PROGRESS:"قيد الإصلاح",READY_FOR_PICKUP:"جاهز للاستلام",HANDED_OVER:"تم التسليم",CUSTOMER_DECLINED:"رفض العميل"},
-act:{receive:"تأكيد استلام الجهاز",diagnose:"تسجيل التشخيص والتقدير",approve:"تسجيل موافقة العميل",decline:"تسجيل رفض العميل",start:"بدء الإصلاح",ready:"جاهز للاستلام",handover:"تأكيد التسليم"}},
-en:{tag:"From repair request to device handover — one visible workflow",banner:"Controlled demo with synthetic data only — not a production product. Notifications are simulated; no email is sent.",manager:"Workshop Manager",reception:"Reception",technician:"Technician",new:"New repair request",reset:"Reset demo",search:"Search customer, device or ticket…",all:"All statuses",total:"Total tickets",open:"In progress",wait:"Awaiting approval",ready:"Ready for pickup",queue:"Work queue",customer:"Customer",device:"Device",problem:"Problem",estimate:"Estimate",tech:"Technician",timeline:"Activity timeline",egp:"EGP",create:"Create request",cancel:"Cancel",denied:"Your current role cannot perform this action.",mock:"Simulated notification — no email was sent.",
-st:{NEW_REQUEST:"New request",RECEIVED:"Received",AWAITING_CUSTOMER_APPROVAL:"Awaiting customer approval",REPAIR_IN_PROGRESS:"Repair in progress",READY_FOR_PICKUP:"Ready for pickup",HANDED_OVER:"Handed over",CUSTOMER_DECLINED:"Customer declined"},
-act:{receive:"Confirm device receipt",diagnose:"Record diagnosis & estimate",approve:"Record customer approval",decline:"Record customer decline",start:"Start repair",ready:"Mark ready for pickup",handover:"Confirm handover"}}};
-let lang=localStorage.getItem('rf_lang')||'ar', role='manager', sel=1, seq=8;
+ar:{tag:"من طلب الإصلاح إلى تسليم الجهاز — حلقة ثقة واحدة واضحة",banner:"نسخة تجريبية مضبوطة ببيانات وهمية فقط لكل ورش الإلكترونيات — ليست منتجاً إنتاجياً. الإشعارات محاكاة، رابط الموافقة يُرسل يدوياً عبر واتساب، والمساعد الذكي تجريبي للقراءة فقط.",
+manager:"مدير الورشة",reception:"الاستقبال",technician:"الفني",new:"طلب إصلاح جديد",reset:"إعادة تعيين الديمو",
+search:"ابحث بالعميل أو الجهاز أو الرقم…",all:"كل الحالات",total:"إجمالي التذاكر",open:"قيد العمل",wait:"بانتظار الموافقة",ready:"جاهز للاستلام",
+queue:"قائمة العمل",customer:"العميل",device:"الجهاز",problem:"المشكلة",estimate:"التقدير",tech:"الفني",timeline:"السجل الزمني",egp:"ج.م",
+create:"إنشاء الطلب",cancel:"إلغاء",denied:"الدور الحالي لا يملك صلاحية هذا الإجراء.",mock:"إشعار محاكاة — لم يُرسل شيء فعلياً.",
+nav:{queue:"قائمة العمل",passport:"جواز الجهاز",approval:"رابط موافقة العميل",intel:"ذكاء الورشة",ai:"المساعد الذكي (تجريبي)"},
+types:["لابتوب","هاتف","تلفزيون","كونسول ألعاب","طابعة","لوحة أم / بوردة","تابلت","ساعة ذكية","كمبيوتر مكتبي","سماعات"],
+st:{NEW_REQUEST:"طلب جديد",RECEIVED:"تم الاستلام",DIAGNOSING:"قيد التشخيص",AWAITING_CUSTOMER_APPROVAL:"بانتظار موافقة العميل",APPROVED:"وافق العميل",REPAIR_IN_PROGRESS:"قيد الإصلاح",READY_FOR_PICKUP:"جاهز للاستلام",HANDED_OVER:"تم التسليم",CUSTOMER_DECLINED:"رفض العميل"},
+act:{receive:"تأكيد استلام الجهاز",diagnose:"تسجيل التشخيص والتقدير",start:"بدء الإصلاح",ready:"جاهز للاستلام",handover:"تأكيد التسليم"},
+pp:{title:"جواز الجهاز — Device Passport",sub:"هوية الجهاز وحالته وتاريخه في مكان واحد، عشان ما يحصلش خلاف عند التسليم.",serial:"الرقم التسلسلي (وهمي)",type:"النوع",owner:"العميل",intake:"حالة الاستلام",handover:"حالة التسليم",acc:"الملحقات المستلمة",damage:"أضرار موجودة قبل الإصلاح",photos:"صور اختيارية",photoNote:"الصور اختيارية وبموافقة العميل. في الديمو تفضل على جهازك بس ومش بتترفع لأي مكان.",addPhoto:"أضف صورة من جهازك",history:"إصلاحات سابقة",noHist:"لا إصلاحات سابقة مسجلة.",privacy:"لا نسجل أبداً الرقم السري أو كلمة مرور الجهاز.",cond:{screen:"الشاشة سليمة",body:"الجسم سليم",power:"يشتغل",ports:"المنافذ سليمة",battery:"البطارية تعمل"},photoLbl:["من الأمام","من الخلف","المنافذ","الخدش الموجود"]},
+ap:{title:"رابط موافقة العميل",sub:"الموظف يولّد الرابط ويبعته بنفسه على واتساب. العميل يوافق أو يرفض، والقرار يتسجل فوراً. الإصلاح ممنوع قبل الموافقة.",
+gen:"توليد رابط موافقة",copy:"نسخ الرابط",wa:"إرسال عبر واتساب (يدوي)",preview:"معاينة صفحة العميل",v2:"إصدار تقدير جديد (يلغي الرابط القديم)",
+waNote:"زر واتساب يفتح رسالة جاهزة والموظف يدوس إرسال بنفسه — من غير WhatsApp API ومن غير إرسال تلقائي.",
+custTitle:"عرض سعر الإصلاح",custSub:"راجع التقدير ووافق أو ارفض. الرابط صالح مرة واحدة ومرتبط بنسخة التقدير دي بس.",
+approve:"أوافق على الإصلاح",decline:"أرفض",version:"نسخة التقدير",expires:"ينتهي خلال",hours:"ساعة (تجريبي)",
+used:"الرابط ده اتستخدم خلاص — القرار متسجل.",stale:"الرابط ده قديم: صدر تقدير أحدث، فالرابط السابق اتلغى.",none:"ولّد رابط موافقة الأول عشان تشوف صفحة العميل.",
+locked:"الإصلاح مقفول: لا يبدأ أي إصلاح مدفوع قبل موافقة مسجلة من العميل على نسخة التقدير الحالية.",
+approvedOk:"تم تسجيل موافقة العميل — دلوقتي بس يقدر الفني يبدأ الإصلاح.",declinedOk:"تم تسجيل رفض العميل — الجهاز يرجع من غير إصلاح.",
+copied:"اتنسخ الرابط.",pick:"اختار تذكرة بانتظار الموافقة",waMsg:(id,dev,est)=>`أهلاً، ده عرض سعر إصلاح ${dev} (تذكرة ${id}) بقيمة ${est} ج.م. راجع ووافق أو ارفض من الرابط: `},
+intel:{title:"ذكاء الورشة — Workshop Intelligence",sub:"مؤشرات محسوبة بقواعد واضحة من بيانات التذاكر نفسها — من غير ذكاء اصطناعي ومن غير أرقام مخترعة. دوس على أي مؤشر عشان تشوف تذاكره.",
+awaiting:"بانتظار موافقة العميل",stuck:"متوقفة أكثر من 48 ساعة",diagDelay:"تشخيص متأخر أكثر من 24 ساعة",readyWait:"جاهزة ولم تُستلم أكثر من 24 ساعة",
+repeat:"مرشحة لإصلاح متكرر (تاريخ سابق)",workload:"حمل الفنيين (تذاكر مفتوحة)",openT:"مفتوحة",drill:"عرض التذاكر",none:"لا توجد تذاكر في المؤشر ده."},
+ai:{title:"المساعد الذكي — AI Employee (تجريبي)",sub:"نموذج تجريبي ببيانات وهمية، للقراءة والتلخيص فقط. لا يوافق، لا يبعت رسائل، لا يعدّل أي حاجة. أي إجراء لازم إنسان يعمله.",
+hello:"أهلاً، أنا مساعد الورشة التجريبي. اسألني عن التذاكر الجاهزة، اللي بانتظار الموافقة، المتوقفة، أو حمل الفنيين.",
+ph:"اكتب سؤالك…",send:"اسأل",chips:["إيه الجاهز للاستلام؟","إيه اللي بانتظار موافقة العميل؟","إيه التذاكر المتوقفة؟","حمل الفنيين عامل إزاي؟","وافق على التذكرة وابعت للعميل"],
+refuse:"أنا للقراءة والتلخيص فقط — ما أقدرش أوافق أو أبعت أو أعدّل. الإجراء ده لازم موظف يعمله بنفسه.",
+restricted:"حسب دورك الحالي ما أقدرش أعرض التقديرات. اسأل المدير أو الاستقبال.",
+unknown:"أقدر أجاوب من بيانات الديمو عن: الجاهز للاستلام، بانتظار الموافقة، المتوقفة، وحمل الفنيين."},
+foot:"RepairFlow — Controlled Demo Preview · بيانات اصطناعية · ليست خدمة إنتاجية أو منتجاً تجارياً متاحاً للاشتراك."},
+en:{tag:"From repair request to device handover — one clear trust loop",banner:"Controlled demo with synthetic data only, for all electronics workshops — not a production product. Notifications are simulated, the approval link is shared manually via WhatsApp, and the AI employee is a read-only mock.",
+manager:"Workshop Manager",reception:"Reception",technician:"Technician",new:"New repair request",reset:"Reset demo",
+search:"Search customer, device or ticket…",all:"All statuses",total:"Total tickets",open:"In progress",wait:"Awaiting approval",ready:"Ready for pickup",
+queue:"Work queue",customer:"Customer",device:"Device",problem:"Problem",estimate:"Estimate",tech:"Technician",timeline:"Activity timeline",egp:"EGP",
+create:"Create request",cancel:"Cancel",denied:"Your current role cannot perform this action.",mock:"Simulated notification — nothing was actually sent.",
+nav:{queue:"Work Queue",passport:"Device Passport",approval:"Customer Approval Link",intel:"Workshop Intelligence",ai:"AI Employee (Mock)"},
+types:["Laptop","Phone","TV","Game Console","Printer","Motherboard / Board","Tablet","Smartwatch","Desktop PC","Headphones"],
+st:{NEW_REQUEST:"New request",RECEIVED:"Received",DIAGNOSING:"Diagnosing",AWAITING_CUSTOMER_APPROVAL:"Awaiting customer approval",APPROVED:"Customer approved",REPAIR_IN_PROGRESS:"Repair in progress",READY_FOR_PICKUP:"Ready for pickup",HANDED_OVER:"Handed over",CUSTOMER_DECLINED:"Customer declined"},
+act:{receive:"Confirm device receipt",diagnose:"Record diagnosis & estimate",start:"Start repair",ready:"Mark ready for pickup",handover:"Confirm handover"},
+pp:{title:"Device Passport",sub:"Device identity, condition and history in one place — so handover never becomes a dispute.",serial:"Serial number (synthetic)",type:"Type",owner:"Customer",intake:"Intake condition",handover:"Handover condition",acc:"Accessories received",damage:"Pre-existing damage",photos:"Optional photos",photoNote:"Photos are optional and need customer consent. In this demo they stay on your device and are never uploaded.",addPhoto:"Add a photo from your device",history:"Previous repairs",noHist:"No previous repairs recorded.",privacy:"We never record the device PIN or password.",cond:{screen:"Screen intact",body:"Body intact",power:"Powers on",ports:"Ports intact",battery:"Battery works"},photoLbl:["Front","Back","Ports","Existing scratch"]},
+ap:{title:"Customer Approval Link",sub:"Staff generate the link and send it themselves on WhatsApp. The customer approves or declines and the decision is recorded instantly. Repair is blocked before approval.",
+gen:"Generate approval link",copy:"Copy link",wa:"Send via WhatsApp (manual)",preview:"Preview customer page",v2:"Issue new estimate version (invalidates old link)",
+waNote:"The WhatsApp button opens a ready message and staff press send themselves — no WhatsApp API, no automatic sending.",
+custTitle:"Repair estimate",custSub:"Review the estimate and approve or decline. This link works once and is bound to this estimate version only.",
+approve:"I approve the repair",decline:"I decline",version:"Estimate version",expires:"Expires in",hours:"hours (demo)",
+used:"This link was already used — the decision is recorded.",stale:"This link is stale: a newer estimate was issued, so the old link was cancelled.",none:"Generate an approval link first to see the customer page.",
+locked:"Repair is locked: no paid repair starts before a recorded customer approval on the current estimate version.",
+approvedOk:"Customer approval recorded — only now can the technician start the repair.",declinedOk:"Customer decline recorded — the device returns unrepaired.",
+copied:"Link copied.",pick:"Pick a ticket awaiting approval",waMsg:(id,dev,est)=>`Hello, here is the repair estimate for ${dev} (ticket ${id}): ${est} EGP. Review and approve or decline here: `},
+intel:{title:"Workshop Intelligence",sub:"Deterministic indicators computed by clear rules from the ticket data itself — no AI, no invented numbers. Click any indicator to see its tickets.",
+awaiting:"Awaiting customer approval",stuck:"Stuck over 48 hours",diagDelay:"Diagnosis delayed over 24 hours",readyWait:"Ready, not collected over 24 hours",
+repeat:"Repeat-repair candidates (prior history)",workload:"Technician workload (open tickets)",openT:"open",drill:"Show tickets",none:"No tickets in this indicator."},
+ai:{title:"AI Employee (Mock)",sub:"Mock prototype on synthetic data, read-only: search, summarize, explain. It never approves, sends or edits anything — a human does every action.",
+hello:"Hello, I am the mock workshop assistant. Ask me about ready devices, awaiting approvals, stuck tickets, or technician workload.",
+ph:"Type your question…",send:"Ask",chips:["What is ready for pickup?","What awaits customer approval?","Which tickets are stuck?","How is technician workload?","Approve the ticket and message the customer"],
+refuse:"I am read-only — I cannot approve, send or edit anything. A staff member must do that action themselves.",
+restricted:"With your current role I cannot show estimates. Ask the manager or reception.",
+unknown:"From the demo data I can answer about: ready for pickup, awaiting approval, stuck tickets, and technician workload."},
+foot:"RepairFlow — Controlled Demo Preview · Synthetic data · Not a production service or a commercial product available for subscription."}};
+let lang=localStorage.getItem('rf_lang')||'ar', role='manager', sel=1, seq=9, view='queue', drillIds=null, chat=[];
+const C={screen:1,body:1,power:1,ports:1,battery:1};
 const seed=()=>[
-{id:1,cust:'Demo — Ahmed Samy',dev:'Dell XPS 15',prob:'Battery swelling',st:'AWAITING_CUSTOMER_APPROVAL',est:850,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL']},
-{id:2,cust:'Demo — Sara Nabil',dev:'HP Pavilion',prob:'Cracked screen',st:'NEW_REQUEST',est:null,tech:'—',tl:['NEW_REQUEST']},
-{id:3,cust:'Demo — Omar Adel',dev:'Lenovo ThinkPad',prob:'No power',st:'RECEIVED',est:null,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED']},
-{id:4,cust:'Demo — Karim Adel',dev:'Asus ROG',prob:'Overheating',st:'REPAIR_IN_PROGRESS',est:1350,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','REPAIR_IN_PROGRESS']},
-{id:5,cust:'Demo — Huda Samir',dev:'Apple MacBook Air',prob:'Keyboard failure',st:'READY_FOR_PICKUP',est:2600,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','REPAIR_IN_PROGRESS','READY_FOR_PICKUP']},
-{id:6,cust:'Demo — Mona Khalil',dev:'MSI Modern',prob:'SSD upgrade',st:'HANDED_OVER',est:1450,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','REPAIR_IN_PROGRESS','READY_FOR_PICKUP','HANDED_OVER']},
-{id:7,cust:'Demo — Youssef Amin',dev:'Acer Aspire',prob:'Motherboard fault',st:'CUSTOMER_DECLINED',est:1100,tech:'Demo Technician',tl:['NEW_REQUEST','RECEIVED','AWAITING_CUSTOMER_APPROVAL','CUSTOMER_DECLINED']}];
+{id:1,cust:'Demo — Ahmed Samy',dev:'Dell XPS 15',type:0,prob:'Battery swelling',st:'AWAITING_CUSTOMER_APPROVAL',est:850,estVer:1,tech:'Demo Tech A',ageH:30,diagH:6,readyAgeH:0,serial:'DEMO-SN-1001',acc:['Charger','Sleeve'],damage:'Light scratch on lid',cond:{...C,battery:0},photos:[0,1,3],hist:[['2026-08','Fan cleaning']],tl:['NEW_REQUEST','RECEIVED','DIAGNOSING','AWAITING_CUSTOMER_APPROVAL'],link:null},
+{id:2,cust:'Demo — Sara Nabil',dev:'iPhone 13',type:1,prob:'Cracked screen',st:'NEW_REQUEST',est:null,estVer:0,tech:'—',ageH:3,diagH:0,readyAgeH:0,serial:'DEMO-SN-1002',acc:['Case'],damage:'Cracked front glass',cond:{...C,screen:0},photos:[0],hist:[],tl:['NEW_REQUEST'],link:null},
+{id:3,cust:'Demo — Omar Adel',dev:'Samsung 55" TV',type:2,prob:'No picture, sound OK',st:'DIAGNOSING',est:null,estVer:0,tech:'Demo Tech B',ageH:60,diagH:40,readyAgeH:0,serial:'DEMO-SN-1003',acc:['Remote','Power cable'],damage:'None visible',cond:{...C,screen:0,power:1},photos:[0,2],hist:[['2025-11','Power board repair']],tl:['NEW_REQUEST','RECEIVED','DIAGNOSING'],link:null},
+{id:4,cust:'Demo — Karim Adel',dev:'PlayStation 5',type:3,prob:'Overheating & shutdown',st:'REPAIR_IN_PROGRESS',est:1350,estVer:1,tech:'Demo Tech A',ageH:52,diagH:10,readyAgeH:0,serial:'DEMO-SN-1004',acc:['Controller','HDMI cable'],damage:'Dust buildup',cond:{...C},photos:[1],hist:[['2026-03','Thermal paste'],['2025-09','HDMI port']],tl:['NEW_REQUEST','RECEIVED','DIAGNOSING','AWAITING_CUSTOMER_APPROVAL','APPROVED','REPAIR_IN_PROGRESS'],link:null},
+{id:5,cust:'Demo — Huda Samir',dev:'HP LaserJet Printer',type:4,prob:'Paper jam, roller worn',st:'READY_FOR_PICKUP',est:650,estVer:1,tech:'Demo Tech B',ageH:96,diagH:8,readyAgeH:36,serial:'DEMO-SN-1005',acc:['Power cable'],damage:'Faded top cover',cond:{...C},photos:[0],hist:[],tl:['NEW_REQUEST','RECEIVED','DIAGNOSING','AWAITING_CUSTOMER_APPROVAL','APPROVED','REPAIR_IN_PROGRESS','READY_FOR_PICKUP'],link:null},
+{id:6,cust:'Demo — Mona Khalil',dev:'MSI Motherboard B550',type:5,prob:'No POST',st:'HANDED_OVER',est:1450,estVer:2,tech:'Demo Tech A',ageH:140,diagH:12,readyAgeH:0,serial:'DEMO-SN-1006',acc:['I/O shield'],damage:'Bent pin (pre-existing)',cond:{...C,power:0},photos:[2,3],hist:[['2026-01','BIOS recovery']],tl:['NEW_REQUEST','RECEIVED','DIAGNOSING','AWAITING_CUSTOMER_APPROVAL','APPROVED','REPAIR_IN_PROGRESS','READY_FOR_PICKUP','HANDED_OVER'],link:null},
+{id:7,cust:'Demo — Youssef Amin',dev:'iPad Air',type:6,prob:'Charging port fault',st:'CUSTOMER_DECLINED',est:1100,estVer:1,tech:'Demo Tech B',ageH:80,diagH:9,readyAgeH:0,serial:'DEMO-SN-1007',acc:['USB-C cable'],damage:'Corner dent',cond:{...C,ports:0},photos:[0,3],hist:[],tl:['NEW_REQUEST','RECEIVED','DIAGNOSING','AWAITING_CUSTOMER_APPROVAL','CUSTOMER_DECLINED'],link:null},
+{id:8,cust:'Demo — Laila Hassan',dev:'Smartwatch Series 8',type:7,prob:'Battery drains in 2 hours',st:'RECEIVED',est:null,estVer:0,tech:'Demo Tech A',ageH:20,diagH:20,readyAgeH:0,serial:'DEMO-SN-1008',acc:['Strap','Charger puck'],damage:'Micro-scratches',cond:{...C,battery:0},photos:[0],hist:[['2026-05','Strap sensor check']],tl:['NEW_REQUEST','RECEIVED'],link:null}];
 let tickets=seed();
 const $=id=>document.getElementById(id), t=()=>T[lang];
-const badge=s=>s==='READY_FOR_PICKUP'?'ready':s==='AWAITING_CUSTOMER_APPROVAL'?'wait':s==='HANDED_OVER'?'done':s==='CUSTOMER_DECLINED'?'declined':'';
-function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
-function allowed(a){const m={receive:['manager','reception'],diagnose:['manager','technician'],approve:['manager','reception'],decline:['manager','reception'],start:['manager','technician'],ready:['manager','technician'],handover:['manager','reception']};return m[a].includes(role)}
-function advance(a){const x=tickets.find(v=>v.id===sel);if(!allowed(a)){toast(t().denied);return}
- const next={receive:'RECEIVED',diagnose:'AWAITING_CUSTOMER_APPROVAL',approve:'REPAIR_IN_PROGRESS',decline:'CUSTOMER_DECLINED',start:'REPAIR_IN_PROGRESS',ready:'READY_FOR_PICKUP',handover:'HANDED_OVER'}[a];
- if(a==='diagnose'&&!x.est)x.est=950; x.st=next; x.tl.push(next); render(); toast(t().mock)}
-function actions(x){const map={NEW_REQUEST:['receive'],RECEIVED:['diagnose'],AWAITING_CUSTOMER_APPROVAL:['approve','decline'],REPAIR_IN_PROGRESS:['ready'],READY_FOR_PICKUP:['handover']}[x.st]||[];
- return map.map(a=>`<button class="${a==='approve'?'approve':a==='decline'?'decline':a==='receive'||a==='handover'?'gold':''}" onclick="advance('${a}')">${t().act[a]}</button>`).join('')}
+const tid=x=>'RF-DEMO-'+String(x.id).padStart(3,'0');
+const badge=s=>s==='READY_FOR_PICKUP'?'ready':s==='AWAITING_CUSTOMER_APPROVAL'?'wait':s==='HANDED_OVER'?'done':s==='CUSTOMER_DECLINED'?'declined':s==='APPROVED'?'approved':'';
+const cur=()=>tickets.find(v=>v.id===sel)||tickets[0];
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3600)}
+function allowed(a){const m={receive:['manager','reception'],diagnose:['manager','technician'],start:['manager','technician'],ready:['manager','technician'],handover:['manager','reception']};return m[a].includes(role)}
+function advance(a){const x=cur();if(!allowed(a)){toast(t().denied);return}
+ if(a==='start'&&x.st!=='APPROVED'){toast(t().ap.locked);return}
+ const next={receive:'RECEIVED',diagnose:'AWAITING_CUSTOMER_APPROVAL',start:'REPAIR_IN_PROGRESS',ready:'READY_FOR_PICKUP',handover:'HANDED_OVER'}[a];
+ if(a==='diagnose'){if(!x.est)x.est=950;x.estVer=Math.max(1,x.estVer);if(!x.tl.includes('DIAGNOSING'))x.tl.push('DIAGNOSING')}
+ x.st=next;x.tl.push(next);render();toast(t().mock)}
+function actions(x){const map={NEW_REQUEST:['receive'],RECEIVED:['diagnose'],DIAGNOSING:['diagnose'],APPROVED:['start'],REPAIR_IN_PROGRESS:['ready'],READY_FOR_PICKUP:['handover']}[x.st]||[];
+ let h=map.map(a=>`<button class="${a==='receive'||a==='handover'?'gold':'navy'}" onclick="advance('${a}')">${t().act[a]}</button>`).join('');
+ if(x.st==='AWAITING_CUSTOMER_APPROVAL')h+=`<button class="gold" onclick="go('approval')">${t().nav.approval}</button><button disabled title="locked">🔒 ${t().act.start}</button>`;
+ return h}
+/* ---- Approval link ---- */
+function genLink(){const x=cur();if(role==='technician'){toast(t().denied);return}
+ const tok='rf'+Math.random().toString(36).slice(2,10)+x.id+'v'+x.estVer;
+ x.link={token:tok,ver:x.estVer,used:false,expH:72};render();toast(t().ap.gen+' ✓')}
+function linkUrl(x){return location.href.split('#')[0]+'#approve='+x.link.token}
+function copyLink(){const x=cur();if(!x.link)return;navigator.clipboard&&navigator.clipboard.writeText(linkUrl(x));toast(t().ap.copied)}
+function issueV2(){const x=cur();if(role==='technician'){toast(t().denied);return}
+ x.estVer++;x.est=Math.round((x.est||950)*1.1);render();toast(t().ap.version+' v'+x.estVer)}
+function decide(ok){const x=cur();if(!x.link||x.link.used||x.link.ver!==x.estVer){render();return}
+ x.link.used=true;x.st=ok?'APPROVED':'CUSTOMER_DECLINED';x.tl.push(x.st);render();toast(ok?t().ap.approvedOk:t().ap.declinedOk)}
+/* ---- Intelligence (deterministic) ---- */
+const OPEN=x=>!['HANDED_OVER','CUSTOMER_DECLINED'].includes(x.st);
+function intelSets(){return{
+ awaiting:tickets.filter(x=>x.st==='AWAITING_CUSTOMER_APPROVAL'),
+ stuck:tickets.filter(x=>OPEN(x)&&x.ageH>48),
+ diagDelay:tickets.filter(x=>['RECEIVED','DIAGNOSING'].includes(x.st)&&x.diagH>24),
+ readyWait:tickets.filter(x=>x.st==='READY_FOR_PICKUP'&&x.readyAgeH>24),
+ repeat:tickets.filter(x=>x.hist.length>=1&&OPEN(x))}}
+function drill(key){drillIds=intelSets()[key].map(x=>x.id);go('queue')}
+/* ---- AI mock (read-only, deterministic) ---- */
+function aiAnswer(q){const s=q.toLowerCase(),A=t().ai,L=(arr,f)=>arr.length?arr.map(f).join('\n'):'—';
+ if(/وافق|ابعت|approve|send|message|عدّل|احذف|delete|edit/.test(s))return A.refuse;
+ if(/تقدير|سعر|estimate|price|cost/.test(s)&&role==='technician')return A.restricted;
+ if(/جاهز|ready|pickup|استلام/.test(s))return (lang==='ar'?'الجاهز للاستلام:\n':'Ready for pickup:\n')+L(tickets.filter(x=>x.st==='READY_FOR_PICKUP'),x=>`• ${tid(x)} ${x.dev} — ${x.cust}`);
+ if(/موافقة|approval|awaiting|بانتظار/.test(s))return (lang==='ar'?'بانتظار موافقة العميل:\n':'Awaiting customer approval:\n')+L(intelSets().awaiting,x=>`• ${tid(x)} ${x.dev} — ${x.est} ${t().egp} (v${x.estVer})`);
+ if(/متوقف|stuck|متأخر|delay/.test(s))return (lang==='ar'?'متوقفة أكثر من 48 ساعة:\n':'Stuck over 48 hours:\n')+L(intelSets().stuck,x=>`• ${tid(x)} ${x.dev} — ${t().st[x.st]} (${x.ageH}h)`);
+ if(/فني|حمل|workload|technician/.test(s)){const m={};tickets.filter(OPEN).forEach(x=>m[x.tech]=(m[x.tech]||0)+1);
+  return (lang==='ar'?'حمل الفنيين (مفتوحة):\n':'Technician workload (open):\n')+Object.entries(m).map(([k,v])=>`• ${k}: ${v}`).join('\n')}
+ return A.unknown}
+function askAI(q){if(!q.trim())return;chat.push(['me',q]);chat.push(['ai',aiAnswer(q)]);render()}
+function go(v){view=v;if(v!=='queue')drillIds=drillIds;render()}
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $('tagline').textContent=t().tag;$('banner').textContent=t().banner;$('langBtn').textContent=lang==='ar'?'English':'العربية';
+ $('tagline').textContent=t().tag;$('banner').textContent=t().banner;$('foot').textContent=t().foot;
+ $('langBtn').textContent=lang==='ar'?'English':'العربية';
  [...$('role').options].forEach(o=>o.textContent=t()[o.value]);$('role').value=role;
  $('newBtn').textContent=t().new;$('resetBtn').textContent=t().reset;$('search').placeholder=t().search;
+ $('nav').innerHTML=Object.keys(t().nav).map(v=>`<button class="${view===v?'on':''}" onclick="go('${v}')">${t().nav[v]}</button>`).join('');
+ ['queue','passport','approval','intel','ai'].forEach(v=>$('view-'+v).classList.toggle('on',view===v));
  const f=$('filter'),fv=f.value;f.innerHTML=`<option value="">${t().all}</option>`+Object.keys(t().st).map(s=>`<option value="${s}">${t().st[s]}</option>`).join('');f.value=fv;
- const stats=[[t().total,tickets.length],[t().open,tickets.filter(x=>!['HANDED_OVER','CUSTOMER_DECLINED'].includes(x.st)).length],[t().wait,tickets.filter(x=>x.st==='AWAITING_CUSTOMER_APPROVAL').length],[t().ready,tickets.filter(x=>x.st==='READY_FOR_PICKUP').length]];
+ const stats=[[t().total,tickets.length],[t().open,tickets.filter(OPEN).length],[t().wait,intelSets().awaiting.length],[t().ready,tickets.filter(x=>x.st==='READY_FOR_PICKUP').length]];
  $('stats').innerHTML=stats.map(s=>`<div class="card"><div class="num">${s[1]}</div><div class="lbl">${s[0]}</div></div>`).join('');
- const q=$('search').value.toLowerCase();
- const rows=tickets.filter(x=>(!fv||x.st===fv)&&JSON.stringify(x).toLowerCase().includes(q));
- $('list').innerHTML=`<h2>${t().queue}</h2>`+rows.map(x=>`<div class="ticket ${x.id===sel?'sel':''}" onclick="sel=${x.id};render()"><div class="row"><strong>RF-DEMO-${String(x.id).padStart(3,'0')} · ${x.cust}</strong><span class="badge ${badge(x.st)}">${t().st[x.st]}</span></div><div class="muted">${x.dev} — ${x.prob}</div></div>`).join('');
- const x=tickets.find(v=>v.id===sel)||tickets[0];
- $('detail').innerHTML=`<div class="row"><h2>RF-DEMO-${String(x.id).padStart(3,'0')}</h2><span class="badge ${badge(x.st)}">${t().st[x.st]}</span></div>
- <p><strong>${t().customer}:</strong> ${x.cust}</p><p><strong>${t().device}:</strong> ${x.dev}</p><p><strong>${t().problem}:</strong> ${x.prob}</p>
- <p><strong>${t().tech}:</strong> ${x.tech}</p><p><strong>${t().estimate}:</strong> ${x.est?x.est.toLocaleString()+' '+t().egp:'—'}</p>
- <div class="actions">${actions(x)}</div><h3>${t().timeline}</h3><div class="timeline">${x.tl.map(s=>`<div>${t().st[s]}</div>`).join('')}</div>`;
- $('dlgTitle').textContent=t().new;$('lCust').textContent=t().customer;$('lDev').textContent=t().device;$('lProb').textContent=t().problem;
+ const q=($('search').value||'').toLowerCase();
+ const rows=tickets.filter(x=>(!drillIds||drillIds.includes(x.id))&&(!fv||x.st===fv)&&JSON.stringify(x).toLowerCase().includes(q));
+ $('list').innerHTML=`<h2>${t().queue}${drillIds?` <button onclick="drillIds=null;render()">✕</button>`:''}</h2>`+(rows.length?rows.map(x=>`<div class="ticket ${x.id===sel?'sel':''}" onclick="sel=${x.id};render()"><div class="row"><strong>${tid(x)} · ${x.cust}</strong><span class="badge ${badge(x.st)}">${t().st[x.st]}</span></div><div class="muted">${x.dev} (${t().types[x.type]}) — ${x.prob}</div></div>`).join(''):`<p class="muted">${t().intel.none}</p>`);
+ const x=cur();
+ $('detail').innerHTML=`<div class="row"><h2>${tid(x)}</h2><span class="badge ${badge(x.st)}">${t().st[x.st]}</span></div>
+ <p><strong>${t().customer}:</strong> ${x.cust}</p><p><strong>${t().device}:</strong> ${x.dev} (${t().types[x.type]})</p>
+ <p><strong>${t().problem}:</strong> ${x.prob}</p><p><strong>${t().tech}:</strong> ${x.tech}</p>
+ <p><strong>${t().estimate}:</strong> ${x.est?x.est.toLocaleString()+' '+t().egp+' (v'+x.estVer+')':'—'}</p>
+ ${x.st==='AWAITING_CUSTOMER_APPROVAL'?`<div class="lock">🔒 ${t().ap.locked}</div>`:''}
+ <div class="actions">${actions(x)}<button onclick="go('passport')">${t().nav.passport}</button></div>
+ <h3>${t().timeline}</h3><div class="timeline">${x.tl.map(s=>`<div>${t().st[s]}</div>`).join('')}</div>`;
+ renderPassport(x);renderApproval(x);renderIntel();renderAI();
+ $('dlgTitle').textContent=t().new;$('lCust').textContent=t().customer;$('lType').textContent=t().pp.type;
+ $('lDev').textContent=t().device;$('lProb').textContent=t().problem;
+ $('fType').innerHTML=t().types.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
  $('createBtn').textContent=t().create;$('cancelBtn').textContent=t().cancel}
-$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('rf_lang',lang);render()};
-$('role').onchange=e=>{role=e.target.value;render()};$('search').oninput=render;$('filter').onchange=render;
-$('resetBtn').onclick=()=>{tickets=seed();sel=1;render()};
+function renderPassport(x){const P=t().pp;
+ const cond=Object.keys(P.cond).map(k=>`<label class="check"><input type="checkbox" ${x.cond[k]?'checked':''} onchange="cur().cond['${k}']=this.checked?1:0"> ${P.cond[k]}</label>`).join('');
+ const photos=x.photos.map(p=>typeof p==='string'&&p.startsWith('data:')
+   ?`<div class="photo"><img src="${p}" alt=""><span>${P.photos}</span></div>`
+   :`<div class="photo"><span class="ic">📷</span><span>${P.photoLbl[p]||''}</span><span class="muted">DEMO</span></div>`).join('');
+ $('passport').innerHTML=`<div class="card"><div class="row"><div><h2>${P.title}</h2><p class="muted">${P.sub}</p></div>
+ <select onchange="sel=+this.value;render()">${tickets.map(v=>`<option value="${v.id}" ${v.id===sel?'selected':''}>${tid(v)} — ${v.dev}</option>`).join('')}</select></div>
+ <div class="kv"><div><b>${t().device}</b>${x.dev}</div><div><b>${P.type}</b>${t().types[x.type]}</div>
+ <div><b>${P.serial}</b>${x.serial}</div><div><b>${P.owner}</b>${x.cust}</div>
+ <div><b>${t().problem}</b>${x.prob}</div><div><b>${t().st[x.st]}</b>${tid(x)}</div></div>
+ <div class="grid2"><div><h3>${P.intake}</h3>${cond}<h3>${P.acc}</h3>${x.acc.map(a=>`<span class="chip">${a}</span>`).join('')}
+ <h3>${P.damage}</h3><p>${x.damage}</p><p class="muted">🔒 ${P.privacy}</p></div>
+ <div><h3>${P.photos}</h3><div class="photos">${photos}</div>
+ <div class="actions"><label class="gold" style="padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer">${P.addPhoto}<input type="file" accept="image/*" multiple hidden onchange="addPhotos(this)"></label></div>
+ <p class="muted">${P.photoNote}</p></div></div>
+ <h3>${P.history}</h3>${x.hist.length?`<div class="timeline">${x.hist.map(h=>`<div><strong>${h[0]}</strong> — ${h[1]}</div>`).join('')}<div><strong>${lang==='ar'?'الحالي':'Current'}</strong> — ${x.prob} (${t().st[x.st]})</div></div>`:`<p class="muted">${P.noHist}</p>`}
+ </div>`}
+function addPhotos(inp){[...inp.files].forEach(fl=>{const r=new FileReader();r.onload=()=>{cur().photos.push(r.result);render()};r.readAsDataURL(fl)})}
+function renderApproval(x){const A=t().ap,waiting=tickets.filter(v=>v.st==='AWAITING_CUSTOMER_APPROVAL');
+ let cust='';
+ if(!x.link)cust=`<p class="muted">${A.none}</p>`;
+ else if(x.link.used)cust=`<div class="${x.st==='APPROVED'?'okbox':'lock'}">${A.used}<br>${x.st==='APPROVED'?A.approvedOk:A.declinedOk}</div>`;
+ else if(x.link.ver!==x.estVer)cust=`<div class="lock">${A.stale}</div>`;
+ else cust=`<div class="card cust"><h2>${A.custTitle}</h2><p class="muted">${A.custSub}</p>
+  <div class="kv"><div><b>${t().device}</b>${x.dev}</div><div><b>${t().problem}</b>${x.prob}</div>
+  <div><b>${t().estimate}</b>${x.est.toLocaleString()} ${t().egp}</div><div><b>${A.version}</b>v${x.estVer}</div></div>
+  <p class="muted">⏳ ${A.expires} ${x.link.expH} ${A.hours} · ${tid(x)}</p>
+  <div class="actions"><button class="approve" onclick="decide(true)">✓ ${A.approve}</button>
+  <button class="decline" onclick="decide(false)">✕ ${A.decline}</button></div></div>`;
+ const wa=x.link?`https://wa.me/?text=${encodeURIComponent(A.waMsg(tid(x),x.dev,x.est)+linkUrl(x))}`:'#';
+ $('approval').innerHTML=`<div class="grid"><section class="card"><h2>${A.title}</h2><p class="muted">${A.sub}</p>
+ <label><strong>${A.pick}</strong></label><br><select onchange="sel=+this.value;render()" style="margin:8px 0">
+ ${tickets.map(v=>`<option value="${v.id}" ${v.id===sel?'selected':''}>${tid(v)} — ${v.dev} (${t().st[v.st]})</option>`).join('')}</select>
+ <p><strong>${t().estimate}:</strong> ${x.est?x.est.toLocaleString()+' '+t().egp+' (v'+x.estVer+')':'—'}</p>
+ ${x.st==='AWAITING_CUSTOMER_APPROVAL'?`<div class="lock">🔒 ${A.locked}</div>`:''}
+ <div class="actions"><button class="gold" onclick="genLink()" ${x.st!=='AWAITING_CUSTOMER_APPROVAL'?'disabled':''}>${A.gen}</button>
+ <button onclick="issueV2()" ${x.st!=='AWAITING_CUSTOMER_APPROVAL'?'disabled':''}>${A.v2}</button></div>
+ ${x.link?`<h3>${A.copy}</h3><div class="linkbox">${linkUrl(x)}</div>
+ <div class="actions"><button class="navy" onclick="copyLink()">${A.copy}</button>
+ <a class="wa" href="${wa}" target="_blank" rel="noopener">💬 ${A.wa}</a></div><p class="muted">${A.waNote}</p>`:''}
+ </section><section><h2 style="padding-inline-start:4px">${A.preview}</h2>${cust}</section></div>`}
+function renderIntel(){const I=t().intel,S=intelSets();
+ const card=(k,lbl,arr)=>`<div class="card intel" onclick="drill('${k}')"><div class="num">${arr.length}</div><div class="lbl">${lbl}</div><p class="muted">${arr.map(x=>tid(x)).join(' · ')||'—'}</p><button>${I.drill}</button></div>`;
+ const m={};tickets.filter(OPEN).forEach(x=>{if(x.tech!=='—')m[x.tech]=(m[x.tech]||0)+1});
+ const mx=Math.max(1,...Object.values(m));
+ $('intel').innerHTML=`<h2>${I.title}</h2><p class="muted">${I.sub}</p><section class="stats">
+ ${card('awaiting',I.awaiting,S.awaiting)}${card('stuck',I.stuck,S.stuck)}${card('diagDelay',I.diagDelay,S.diagDelay)}
+ ${card('readyWait',I.readyWait,S.readyWait)}${card('repeat',I.repeat,S.repeat)}</section>
+ <div class="card"><h3>${I.workload}</h3><table>${Object.entries(m).map(([k,v])=>`<tr><td>${k}</td><td><div class="bar"><i style="width:${v/mx*100}%"></i></div></td><td><strong>${v}</strong> ${I.openT}</td></tr>`).join('')}</table></div>`}
+function renderAI(){const A=t().ai;
+ if(!chat.length)chat=[['ai',A.hello]];
+ $('ai').innerHTML=`<div class="card" style="max-width:820px;margin:0 auto"><h2>🤖 ${A.title}</h2><p class="muted">${A.sub}</p>
+ <div class="actions" style="margin:8px 0">${A.chips.map(c=>`<button onclick="askAI(this.textContent)">${c}</button>`).join('')}</div>
+ <div class="chat" id="chat">${chat.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('')}</div>
+ <div class="toolbar" style="margin-top:14px"><input id="aiQ" placeholder="${A.ph}" onkeydown="if(event.key==='Enter')askAI(this.value)">
+ <button class="navy" onclick="askAI(document.getElementById('aiQ').value)">${A.send}</button></div></div>`;
+ const c=$('chat');if(c)c.scrollTop=c.scrollHeight}
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('rf_lang',lang);chat=[];render()};
+$('role').onchange=e=>{role=e.target.value;render()};
+$('search').oninput=render;$('filter').onchange=render;
+$('resetBtn').onclick=()=>{tickets=seed();sel=1;drillIds=null;chat=[];history.replaceState(null,'',location.pathname);render()};
 $('newBtn').onclick=()=>{if(role==='technician'){toast(t().denied);return}$('dlg').showModal()};
 $('cancelBtn').onclick=()=>$('dlg').close();
-$('createBtn').onclick=()=>{tickets.unshift({id:seq++,cust:$('fCust').value,dev:$('fDev').value,prob:$('fProb').value,st:'NEW_REQUEST',est:null,tech:'—',tl:['NEW_REQUEST']});sel=tickets[0].id;$('dlg').close();render()};
+$('createBtn').onclick=()=>{const id=seq++;tickets.unshift({id,cust:$('fCust').value,dev:$('fDev').value,type:+$('fType').value,prob:$('fProb').value,st:'NEW_REQUEST',est:null,estVer:0,tech:'—',ageH:0,diagH:0,readyAgeH:0,serial:'DEMO-SN-'+(1000+id),acc:[],damage:'—',cond:{...C},photos:[0],hist:[],tl:['NEW_REQUEST'],link:null});sel=id;$('dlg').close();go('queue')};
+/* deep links: ?view=passport|approval|intel|ai &lang=en ; #approve=<token> opens customer approval view */
+(function(){const p=new URLSearchParams(location.search);
+ if(p.get('lang')==='en'||p.get('lang')==='ar')lang=p.get('lang');
+ if(['queue','passport','approval','intel','ai'].includes(p.get('view')))view=p.get('view');
+ const m=location.hash.match(/approve=([\w-]+)/);
+ if(m){const x=tickets.find(v=>v.st==='AWAITING_CUSTOMER_APPROVAL');if(x){sel=x.id;x.link={token:m[1],ver:x.estVer,used:false,expH:72};view='approval'}}})();
 render();
 </script></body></html>
